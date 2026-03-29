@@ -8,6 +8,7 @@
 import type { UpdateProjectRequestCategory } from "./updateProjectRequestCategory";
 import type { UpdateProjectRequestPriority } from "./updateProjectRequestPriority";
 import type { UpdateProjectRequestStatus } from "./updateProjectRequestStatus";
+import type { WorkflowStage } from "./workflowStage";
 
 export interface UpdateProjectRequest {
   name?: string;
@@ -18,6 +19,7 @@ export interface UpdateProjectRequest {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages?: WorkflowStage[];
   startDate?: string | null;
   dueDate?: string | null;
 }

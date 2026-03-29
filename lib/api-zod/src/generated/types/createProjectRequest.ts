@@ -8,6 +8,7 @@
 import type { CreateProjectRequestCategory } from "./createProjectRequestCategory";
 import type { CreateProjectRequestPriority } from "./createProjectRequestPriority";
 import type { CreateProjectRequestStatus } from "./createProjectRequestStatus";
+import type { WorkflowStage } from "./workflowStage";
 
 export interface CreateProjectRequest {
   name: string;
@@ -18,6 +19,7 @@ export interface CreateProjectRequest {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages?: WorkflowStage[];
   startDate?: string | null;
   dueDate?: string | null;
 }

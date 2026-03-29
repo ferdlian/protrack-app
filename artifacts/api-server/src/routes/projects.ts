@@ -7,9 +7,30 @@ const router: IRouter = Router();
 
 const CATEGORIES = ["technology", "construction", "event", "film_media", "marketing", "research", "real_estate", "manufacturing", "education", "other"] as const;
 
+const DEFAULT_WORKFLOW_STAGES = [
+  { id: "todo", name: "To Do", color: "#6B7280" },
+  { id: "in_progress", name: "In Progress", color: "#3B82F6" },
+  { id: "review", name: "Review", color: "#F59E0B" },
+  { id: "done", name: "Done", color: "#10B981" },
+];
+
+const workflowStageSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  color: z.string(),
+});
+
 function calcProgress(total: number, completed: number): number {
   if (total === 0) return 0;
   return Math.round((completed / total) * 100);
+}
+
+function parseWorkflowStages(raw: string) {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return DEFAULT_WORKFLOW_STAGES;
+  }
 }
 
 async function enrichProject(project: typeof projectsTable.$inferSelect) {
@@ -18,8 +39,10 @@ async function enrichProject(project: typeof projectsTable.$inferSelect) {
     .from(tasksTable)
     .where(eq(tasksTable.projectId, project.id));
 
+  const stages = parseWorkflowStages(project.workflowStages);
+  const lastStageId = stages[stages.length - 1]?.id ?? "done";
   const totalTasks = tasks.length;
-  const completedTasks = tasks.filter((t) => t.status === "done").length;
+  const completedTasks = tasks.filter((t) => t.stage === lastStageId).length;
   const progress = calcProgress(totalTasks, completedTasks);
 
   return {
@@ -27,6 +50,7 @@ async function enrichProject(project: typeof projectsTable.$inferSelect) {
     totalTasks,
     completedTasks,
     progress,
+    workflowStages: stages,
     startDate: project.startDate ?? null,
     dueDate: project.dueDate ?? null,
     description: project.description ?? null,
@@ -58,6 +82,7 @@ const createProjectSchema = z.object({
   client: z.string().optional().nullable(),
   location: z.string().optional().nullable(),
   budget: z.string().optional().nullable(),
+  workflowStages: z.array(workflowStageSchema).optional(),
   startDate: z.string().optional().nullable(),
   dueDate: z.string().optional().nullable(),
 });
@@ -70,6 +95,8 @@ router.post("/projects", async (req, res) => {
       return;
     }
 
+    const stages = parsed.data.workflowStages ?? DEFAULT_WORKFLOW_STAGES;
+
     const [created] = await db
       .insert(projectsTable)
       .values({
@@ -81,6 +108,7 @@ router.post("/projects", async (req, res) => {
         client: parsed.data.client ?? null,
         location: parsed.data.location ?? null,
         budget: parsed.data.budget ?? null,
+        workflowStages: JSON.stringify(stages),
         startDate: parsed.data.startDate ?? null,
         dueDate: parsed.data.dueDate ?? null,
       })
@@ -97,28 +125,16 @@ router.post("/projects", async (req, res) => {
 router.get("/projects/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id, 10);
-    if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid project ID" });
-      return;
-    }
+    if (isNaN(id)) { res.status(400).json({ error: "Invalid project ID" }); return; }
 
-    const [project] = await db
-      .select()
-      .from(projectsTable)
-      .where(eq(projectsTable.id, id));
+    const [project] = await db.select().from(projectsTable).where(eq(projectsTable.id, id));
+    if (!project) { res.status(404).json({ error: "Project not found" }); return; }
 
-    if (!project) {
-      res.status(404).json({ error: "Project not found" });
-      return;
-    }
-
-    const tasks = await db
-      .select()
-      .from(tasksTable)
-      .where(eq(tasksTable.projectId, id));
-
+    const tasks = await db.select().from(tasksTable).where(eq(tasksTable.projectId, id));
+    const stages = parseWorkflowStages(project.workflowStages);
+    const lastStageId = stages[stages.length - 1]?.id ?? "done";
     const totalTasks = tasks.length;
-    const completedTasks = tasks.filter((t) => t.status === "done").length;
+    const completedTasks = tasks.filter((t) => t.stage === lastStageId).length;
     const progress = calcProgress(totalTasks, completedTasks);
 
     res.json({
@@ -126,6 +142,7 @@ router.get("/projects/:id", async (req, res) => {
       totalTasks,
       completedTasks,
       progress,
+      workflowStages: stages,
       startDate: project.startDate ?? null,
       dueDate: project.dueDate ?? null,
       description: project.description ?? null,
@@ -158,6 +175,7 @@ const updateProjectSchema = z.object({
   client: z.string().optional().nullable(),
   location: z.string().optional().nullable(),
   budget: z.string().optional().nullable(),
+  workflowStages: z.array(workflowStageSchema).optional(),
   startDate: z.string().optional().nullable(),
   dueDate: z.string().optional().nullable(),
 });
@@ -165,21 +183,19 @@ const updateProjectSchema = z.object({
 router.put("/projects/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id, 10);
-    if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid project ID" });
-      return;
-    }
+    if (isNaN(id)) { res.status(400).json({ error: "Invalid project ID" }); return; }
 
     const parsed = updateProjectSchema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: "Invalid request body" });
-      return;
-    }
+    if (!parsed.success) { res.status(400).json({ error: "Invalid request body" }); return; }
 
-    const updateData: Partial<typeof projectsTable.$inferInsert> = {
-      ...parsed.data,
+    const { workflowStages, ...rest } = parsed.data;
+    const updateData: Record<string, unknown> = {
+      ...rest,
       updatedAt: new Date(),
     };
+    if (workflowStages) {
+      updateData.workflowStages = JSON.stringify(workflowStages);
+    }
 
     const [updated] = await db
       .update(projectsTable)
@@ -187,10 +203,7 @@ router.put("/projects/:id", async (req, res) => {
       .where(eq(projectsTable.id, id))
       .returning();
 
-    if (!updated) {
-      res.status(404).json({ error: "Project not found" });
-      return;
-    }
+    if (!updated) { res.status(404).json({ error: "Project not found" }); return; }
 
     const enriched = await enrichProject(updated);
     res.json(enriched);
@@ -203,20 +216,10 @@ router.put("/projects/:id", async (req, res) => {
 router.delete("/projects/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id, 10);
-    if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid project ID" });
-      return;
-    }
+    if (isNaN(id)) { res.status(400).json({ error: "Invalid project ID" }); return; }
 
-    const [deleted] = await db
-      .delete(projectsTable)
-      .where(eq(projectsTable.id, id))
-      .returning();
-
-    if (!deleted) {
-      res.status(404).json({ error: "Project not found" });
-      return;
-    }
+    const [deleted] = await db.delete(projectsTable).where(eq(projectsTable.id, id)).returning();
+    if (!deleted) { res.status(404).json({ error: "Project not found" }); return; }
 
     res.status(204).send();
   } catch (err) {

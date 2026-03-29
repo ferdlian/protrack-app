@@ -2,6 +2,8 @@
 
 ## Overview
 
+**ProTrack** — Universal multi-industry project monitoring app (React + Vite frontend, Express backend, PostgreSQL/Drizzle ORM). Supports IT, construction, events, film production, marketing, and more.
+
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
 ## Stack

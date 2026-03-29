@@ -9,6 +9,12 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface WorkflowStage {
+  id: string;
+  name: string;
+  color: string;
+}
+
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus];
 
 export const ProjectStatus = {
@@ -55,6 +61,7 @@ export interface Project {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages: WorkflowStage[];
   /**
    * @minimum 0
    * @maximum 100
@@ -92,6 +99,7 @@ export interface Task {
   title: string;
   description?: string | null;
   status: TaskStatus;
+  stage: string;
   priority: TaskPriority;
   assignee?: string | null;
   dueDate?: string | null;
@@ -149,6 +157,7 @@ export interface CreateProjectRequest {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages?: WorkflowStage[];
   startDate?: string | null;
   dueDate?: string | null;
 }
@@ -199,6 +208,7 @@ export interface UpdateProjectRequest {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages?: WorkflowStage[];
   startDate?: string | null;
   dueDate?: string | null;
 }
@@ -227,6 +237,7 @@ export interface CreateTaskRequest {
   title: string;
   description?: string | null;
   status: CreateTaskRequestStatus;
+  stage?: string;
   priority: CreateTaskRequestPriority;
   assignee?: string | null;
   dueDate?: string | null;
@@ -256,6 +267,7 @@ export interface UpdateTaskRequest {
   title?: string;
   description?: string | null;
   status?: UpdateTaskRequestStatus;
+  stage?: string;
   priority?: UpdateTaskRequestPriority;
   assignee?: string | null;
   dueDate?: string | null;

@@ -12,6 +12,7 @@ export interface CreateTaskRequest {
   title: string;
   description?: string | null;
   status: CreateTaskRequestStatus;
+  stage?: string;
   priority: CreateTaskRequestPriority;
   assignee?: string | null;
   dueDate?: string | null;

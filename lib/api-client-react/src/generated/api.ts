@@ -38,7 +38,6 @@ type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const getHealthCheckUrl = () => {
@@ -618,7 +617,7 @@ export function useListTasks<
 }
 
 /**
- * @summary Create a new task for a project
+ * @summary Create a new task
  */
 export const getCreateTaskUrl = (projectId: number) => {
   return `/api/projects/${projectId}/tasks`;
@@ -682,7 +681,7 @@ export type CreateTaskMutationBody = BodyType<CreateTaskRequest>;
 export type CreateTaskMutationError = ErrorType<unknown>;
 
 /**
- * @summary Create a new task for a project
+ * @summary Create a new task
  */
 export const useCreateTask = <
   TError = ErrorType<unknown>,

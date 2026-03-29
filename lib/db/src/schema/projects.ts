@@ -49,6 +49,15 @@ export const projectsTable = pgTable("projects", {
   budget: text("budget"),
   startDate: text("start_date"),
   dueDate: text("due_date"),
+  // JSON array of workflow stages: [{id, name, color}]
+  workflowStages: text("workflow_stages").notNull().default(
+    JSON.stringify([
+      { id: "todo", name: "To Do", color: "#6B7280" },
+      { id: "in_progress", name: "In Progress", color: "#3B82F6" },
+      { id: "review", name: "Review", color: "#F59E0B" },
+      { id: "done", name: "Done", color: "#10B981" },
+    ])
+  ),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
@@ -61,6 +70,8 @@ export const tasksTable = pgTable("tasks", {
   title: text("title").notNull(),
   description: text("description"),
   status: taskStatusEnum("status").notNull().default("todo"),
+  // Custom stage matching one of the project's workflowStages ids
+  stage: text("stage").notNull().default("todo"),
   priority: priorityEnum("priority").notNull().default("medium"),
   assignee: text("assignee"),
   dueDate: text("due_date"),

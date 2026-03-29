@@ -12,6 +12,7 @@ export interface UpdateTaskRequest {
   title?: string;
   description?: string | null;
   status?: UpdateTaskRequestStatus;
+  stage?: string;
   priority?: UpdateTaskRequestPriority;
   assignee?: string | null;
   dueDate?: string | null;

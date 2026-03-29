@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useListProjects } from "@workspace/api-client-react";
-import { Plus, Search, Calendar, CheckSquare } from "lucide-react";
+import { Plus, Search, Calendar, CheckSquare, FolderKanban } from "lucide-react";
 import { Badge } from "@/components/shared/badge";
-import { Modal } from "@/components/shared/modal";
-import { ProjectForm } from "@/components/projects/project-form";
+import { ProjectWizard } from "@/components/projects/project-wizard";
 import { formatDate, formatStatusName, getPriorityColor, getStatusColor, getCategoryLabel } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -13,7 +12,7 @@ export default function Projects() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
 
   const filteredProjects = projects.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase());
@@ -30,7 +29,7 @@ export default function Projects() {
           <p className="text-muted-foreground mt-1">Manage and monitor all your active initiatives.</p>
         </div>
         <button
-          onClick={() => setIsCreateModalOpen(true)}
+          onClick={() => setIsWizardOpen(true)}
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all"
         >
           <Plus className="w-5 h-5" />
@@ -151,14 +150,10 @@ export default function Projects() {
         </div>
       )}
 
-      <Modal 
-        isOpen={isCreateModalOpen} 
-        onClose={() => setIsCreateModalOpen(false)}
-        title="Create New Project"
-        description="Fill out the details to kick off a new initiative."
-      >
-        <ProjectForm onSuccess={() => setIsCreateModalOpen(false)} />
-      </Modal>
+      <ProjectWizard 
+        isOpen={isWizardOpen} 
+        onClose={() => setIsWizardOpen(false)} 
+      />
     </div>
   );
 }

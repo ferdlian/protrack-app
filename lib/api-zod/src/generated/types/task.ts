@@ -14,6 +14,7 @@ export interface Task {
   title: string;
   description?: string | null;
   status: TaskStatus;
+  stage: string;
   priority: TaskPriority;
   assignee?: string | null;
   dueDate?: string | null;

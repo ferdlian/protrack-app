@@ -8,6 +8,7 @@
 import type { ProjectCategory } from "./projectCategory";
 import type { ProjectPriority } from "./projectPriority";
 import type { ProjectStatus } from "./projectStatus";
+import type { WorkflowStage } from "./workflowStage";
 
 export interface Project {
   id: number;
@@ -19,6 +20,7 @@ export interface Project {
   client?: string | null;
   location?: string | null;
   budget?: string | null;
+  workflowStages: WorkflowStage[];
   /**
    * @minimum 0
    * @maximum 100

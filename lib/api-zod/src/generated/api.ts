@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -48,6 +47,13 @@ export const ListProjectsResponseItem = zod.object({
   client: zod.string().nullish(),
   location: zod.string().nullish(),
   budget: zod.string().nullish(),
+  workflowStages: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      color: zod.string(),
+    }),
+  ),
   progress: zod
     .number()
     .min(listProjectsResponseProgressMin)
@@ -90,6 +96,15 @@ export const CreateProjectBody = zod.object({
   client: zod.string().nullish(),
   location: zod.string().nullish(),
   budget: zod.string().nullish(),
+  workflowStages: zod
+    .array(
+      zod.object({
+        id: zod.string(),
+        name: zod.string(),
+        color: zod.string(),
+      }),
+    )
+    .optional(),
   startDate: zod.string().nullish(),
   dueDate: zod.string().nullish(),
 });
@@ -132,6 +147,13 @@ export const GetProjectResponse = zod
     client: zod.string().nullish(),
     location: zod.string().nullish(),
     budget: zod.string().nullish(),
+    workflowStages: zod.array(
+      zod.object({
+        id: zod.string(),
+        name: zod.string(),
+        color: zod.string(),
+      }),
+    ),
     progress: zod
       .number()
       .min(getProjectResponseOneProgressMin)
@@ -152,6 +174,7 @@ export const GetProjectResponse = zod
           title: zod.string(),
           description: zod.string().nullish(),
           status: zod.enum(["todo", "in_progress", "done", "cancelled"]),
+          stage: zod.string(),
           priority: zod.enum(["low", "medium", "high", "critical"]),
           assignee: zod.string().nullish(),
           dueDate: zod.string().nullish(),
@@ -193,6 +216,15 @@ export const UpdateProjectBody = zod.object({
   client: zod.string().nullish(),
   location: zod.string().nullish(),
   budget: zod.string().nullish(),
+  workflowStages: zod
+    .array(
+      zod.object({
+        id: zod.string(),
+        name: zod.string(),
+        color: zod.string(),
+      }),
+    )
+    .optional(),
   startDate: zod.string().nullish(),
   dueDate: zod.string().nullish(),
 });
@@ -227,6 +259,13 @@ export const UpdateProjectResponse = zod.object({
   client: zod.string().nullish(),
   location: zod.string().nullish(),
   budget: zod.string().nullish(),
+  workflowStages: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      color: zod.string(),
+    }),
+  ),
   progress: zod
     .number()
     .min(updateProjectResponseProgressMin)
@@ -259,6 +298,7 @@ export const ListTasksResponseItem = zod.object({
   title: zod.string(),
   description: zod.string().nullish(),
   status: zod.enum(["todo", "in_progress", "done", "cancelled"]),
+  stage: zod.string(),
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignee: zod.string().nullish(),
   dueDate: zod.string().nullish(),
@@ -268,7 +308,7 @@ export const ListTasksResponseItem = zod.object({
 export const ListTasksResponse = zod.array(ListTasksResponseItem);
 
 /**
- * @summary Create a new task for a project
+ * @summary Create a new task
  */
 export const CreateTaskParams = zod.object({
   projectId: zod.coerce.number(),
@@ -278,6 +318,7 @@ export const CreateTaskBody = zod.object({
   title: zod.string(),
   description: zod.string().nullish(),
   status: zod.enum(["todo", "in_progress", "done", "cancelled"]),
+  stage: zod.string().optional(),
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignee: zod.string().nullish(),
   dueDate: zod.string().nullish(),
@@ -295,6 +336,7 @@ export const UpdateTaskBody = zod.object({
   title: zod.string().optional(),
   description: zod.string().nullish(),
   status: zod.enum(["todo", "in_progress", "done", "cancelled"]).optional(),
+  stage: zod.string().optional(),
   priority: zod.enum(["low", "medium", "high", "critical"]).optional(),
   assignee: zod.string().nullish(),
   dueDate: zod.string().nullish(),
@@ -306,6 +348,7 @@ export const UpdateTaskResponse = zod.object({
   title: zod.string(),
   description: zod.string().nullish(),
   status: zod.enum(["todo", "in_progress", "done", "cancelled"]),
+  stage: zod.string(),
   priority: zod.enum(["low", "medium", "high", "critical"]),
   assignee: zod.string().nullish(),
   dueDate: zod.string().nullish(),
