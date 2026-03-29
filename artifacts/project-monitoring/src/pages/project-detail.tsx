@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useGetProject, useDeleteProject, getListProjectsQueryKey } from "@workspace/api-client-react";
-import { Calendar, CheckSquare, Clock, ArrowLeft, Pencil, Trash2, Plus, User, CheckCircle2, Circle } from "lucide-react";
+import { Calendar, CheckSquare, Clock, ArrowLeft, Pencil, Trash2, Plus, User, CheckCircle2, Circle, Tag, Users, MapPin, DollarSign } from "lucide-react";
 import { Badge } from "@/components/shared/badge";
 import { Modal } from "@/components/shared/modal";
 import { ProjectForm } from "@/components/projects/project-form";
 import { TaskForm } from "@/components/tasks/task-form";
-import { formatDate, formatStatusName, getPriorityColor, getStatusColor } from "@/lib/utils";
+import { formatDate, formatStatusName, getPriorityColor, getStatusColor, getCategoryLabel } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUpdateTask, getGetProjectQueryKey } from "@workspace/api-client-react";
 
@@ -114,6 +114,30 @@ export default function ProjectDetail() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 border-y border-border/50 mb-8">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+              <Tag className="w-4 h-4" /> Category
+            </p>
+            <p className="font-semibold text-foreground">{getCategoryLabel(project.category)}</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+              <Users className="w-4 h-4" /> Client
+            </p>
+            <p className="font-semibold text-foreground">{project.client || "—"}</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+              <MapPin className="w-4 h-4" /> Location
+            </p>
+            <p className="font-semibold text-foreground">{project.location || "—"}</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
+              <DollarSign className="w-4 h-4" /> Budget
+            </p>
+            <p className="font-semibold text-foreground">{project.budget || "—"}</p>
+          </div>
           <div>
             <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 mb-1">
               <Calendar className="w-4 h-4" /> Start Date

@@ -7,6 +7,7 @@
  */
 
 export * from "./createProjectRequest";
+export * from "./createProjectRequestCategory";
 export * from "./createProjectRequestPriority";
 export * from "./createProjectRequestStatus";
 export * from "./createTaskRequest";
@@ -15,6 +16,7 @@ export * from "./createTaskRequestStatus";
 export * from "./errorResponse";
 export * from "./healthStatus";
 export * from "./project";
+export * from "./projectCategory";
 export * from "./projectPriority";
 export * from "./projectStatus";
 export * from "./projectWithTasks";
@@ -22,6 +24,7 @@ export * from "./task";
 export * from "./taskPriority";
 export * from "./taskStatus";
 export * from "./updateProjectRequest";
+export * from "./updateProjectRequestCategory";
 export * from "./updateProjectRequestPriority";
 export * from "./updateProjectRequestStatus";
 export * from "./updateTaskRequest";

@@ -257,6 +257,18 @@ components:
         priority:
           type: string
           enum: [low, medium, high, critical]
+        category:
+          type: string
+          enum: [technology, construction, event, film_media, marketing, research, real_estate, manufacturing, education, other]
+        client:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        budget:
+          type: string
+          nullable: true
         progress:
           type: integer
           minimum: 0
@@ -280,6 +292,7 @@ components:
         - name
         - status
         - priority
+        - category
         - progress
         - totalTasks
         - completedTasks
@@ -310,6 +323,18 @@ components:
         priority:
           type: string
           enum: [low, medium, high, critical]
+        category:
+          type: string
+          enum: [technology, construction, event, film_media, marketing, research, real_estate, manufacturing, education, other]
+        client:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        budget:
+          type: string
+          nullable: true
         startDate:
           type: string
           nullable: true
@@ -320,6 +345,7 @@ components:
         - name
         - status
         - priority
+        - category
     UpdateProjectRequest:
       type: object
       properties:
@@ -334,6 +360,18 @@ components:
         priority:
           type: string
           enum: [low, medium, high, critical]
+        category:
+          type: string
+          enum: [technology, construction, event, film_media, marketing, research, real_estate, manufacturing, education, other]
+        client:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        budget:
+          type: string
+          nullable: true
         startDate:
           type: string
           nullable: true

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
 import { FolderPlus, FolderKanban, Activity, CheckCircle2, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/shared/badge";
-import { formatStatusName, getStatusColor } from "@/lib/utils";
+import { formatStatusName, getStatusColor, getCategoryLabel } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
@@ -33,6 +33,15 @@ export default function Dashboard() {
     name: p.name.length > 15 ? p.name.substring(0, 15) + '...' : p.name,
     progress: p.progress,
   }));
+
+  const categoryCounts = projects.reduce((acc, p) => {
+    acc[p.category] = (acc[p.category] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const categoryData = Object.entries(categoryCounts)
+    .filter(([_, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -180,6 +189,24 @@ export default function Dashboard() {
           </div>
         </motion.div>
       </div>
+
+      <motion.div variants={itemVariants} className="bg-card rounded-2xl border border-border shadow-sm p-6">
+        <h3 className="text-lg font-bold font-display mb-6">Projects by Category</h3>
+        {categoryData.length > 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {categoryData.map(([category, count]) => (
+              <div key={category} className="bg-muted/50 p-4 rounded-xl border border-border/50 flex flex-col items-center justify-center text-center hover:bg-muted transition-colors">
+                <span className="text-3xl font-bold font-display text-primary mb-1">{count}</span>
+                <span className="text-sm font-medium text-muted-foreground">{getCategoryLabel(category)}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="p-8 text-center text-muted-foreground border-2 border-dashed border-border rounded-xl">
+            No categories found
+          </div>
+        )}
+      </motion.div>
     </motion.div>
   );
 }

@@ -24,12 +24,29 @@ export const taskStatusEnum = pgEnum("task_status", [
   "cancelled",
 ]);
 
+export const projectCategoryEnum = pgEnum("project_category", [
+  "technology",
+  "construction",
+  "event",
+  "film_media",
+  "marketing",
+  "research",
+  "real_estate",
+  "manufacturing",
+  "education",
+  "other",
+]);
+
 export const projectsTable = pgTable("projects", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   description: text("description"),
   status: projectStatusEnum("status").notNull().default("planning"),
   priority: priorityEnum("priority").notNull().default("medium"),
+  category: projectCategoryEnum("category").notNull().default("other"),
+  client: text("client"),
+  location: text("location"),
+  budget: text("budget"),
   startDate: text("start_date"),
   dueDate: text("due_date"),
   createdAt: timestamp("created_at").notNull().defaultNow(),

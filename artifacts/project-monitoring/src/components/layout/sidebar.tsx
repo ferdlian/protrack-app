@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, FolderKanban, Settings, CheckCircle2 } from "lucide-react";
+import { LayoutDashboard, FolderKanban, Settings, Briefcase } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -12,13 +12,14 @@ export function Sidebar() {
 
   return (
     <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-card border-r border-border shadow-sm z-10">
-      <div className="flex items-center h-16 px-6 border-b border-border">
+      <div className="flex flex-col justify-center h-20 px-6 border-b border-border">
         <div className="flex items-center gap-2.5 text-primary">
-          <CheckCircle2 className="w-7 h-7" />
+          <Briefcase className="w-7 h-7" />
           <span className="text-xl font-bold font-display tracking-tight text-foreground">
-            Nexus<span className="text-primary">Sync</span>
+            Pro<span className="text-primary">Track</span>
           </span>
         </div>
+        <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mt-1 ml-[38px]">Universal Project Manager</p>
       </div>
       
       <div className="flex-1 flex flex-col py-6 px-4 space-y-1 overflow-y-auto">

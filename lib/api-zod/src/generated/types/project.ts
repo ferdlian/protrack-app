@@ -5,6 +5,7 @@
  * Project Monitoring System API
  * OpenAPI spec version: 0.1.0
  */
+import type { ProjectCategory } from "./projectCategory";
 import type { ProjectPriority } from "./projectPriority";
 import type { ProjectStatus } from "./projectStatus";
 
@@ -14,6 +15,10 @@ export interface Project {
   description?: string | null;
   status: ProjectStatus;
   priority: ProjectPriority;
+  category: ProjectCategory;
+  client?: string | null;
+  location?: string | null;
+  budget?: string | null;
   /**
    * @minimum 0
    * @maximum 100

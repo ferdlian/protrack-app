@@ -33,6 +33,21 @@ export const ListProjectsResponseItem = zod.object({
     "cancelled",
   ]),
   priority: zod.enum(["low", "medium", "high", "critical"]),
+  category: zod.enum([
+    "technology",
+    "construction",
+    "event",
+    "film_media",
+    "marketing",
+    "research",
+    "real_estate",
+    "manufacturing",
+    "education",
+    "other",
+  ]),
+  client: zod.string().nullish(),
+  location: zod.string().nullish(),
+  budget: zod.string().nullish(),
   progress: zod
     .number()
     .min(listProjectsResponseProgressMin)
@@ -60,6 +75,21 @@ export const CreateProjectBody = zod.object({
     "cancelled",
   ]),
   priority: zod.enum(["low", "medium", "high", "critical"]),
+  category: zod.enum([
+    "technology",
+    "construction",
+    "event",
+    "film_media",
+    "marketing",
+    "research",
+    "real_estate",
+    "manufacturing",
+    "education",
+    "other",
+  ]),
+  client: zod.string().nullish(),
+  location: zod.string().nullish(),
+  budget: zod.string().nullish(),
   startDate: zod.string().nullish(),
   dueDate: zod.string().nullish(),
 });
@@ -87,6 +117,21 @@ export const GetProjectResponse = zod
       "cancelled",
     ]),
     priority: zod.enum(["low", "medium", "high", "critical"]),
+    category: zod.enum([
+      "technology",
+      "construction",
+      "event",
+      "film_media",
+      "marketing",
+      "research",
+      "real_estate",
+      "manufacturing",
+      "education",
+      "other",
+    ]),
+    client: zod.string().nullish(),
+    location: zod.string().nullish(),
+    budget: zod.string().nullish(),
     progress: zod
       .number()
       .min(getProjectResponseOneProgressMin)
@@ -131,6 +176,23 @@ export const UpdateProjectBody = zod.object({
     .enum(["planning", "in_progress", "on_hold", "completed", "cancelled"])
     .optional(),
   priority: zod.enum(["low", "medium", "high", "critical"]).optional(),
+  category: zod
+    .enum([
+      "technology",
+      "construction",
+      "event",
+      "film_media",
+      "marketing",
+      "research",
+      "real_estate",
+      "manufacturing",
+      "education",
+      "other",
+    ])
+    .optional(),
+  client: zod.string().nullish(),
+  location: zod.string().nullish(),
+  budget: zod.string().nullish(),
   startDate: zod.string().nullish(),
   dueDate: zod.string().nullish(),
 });
@@ -150,6 +212,21 @@ export const UpdateProjectResponse = zod.object({
     "cancelled",
   ]),
   priority: zod.enum(["low", "medium", "high", "critical"]),
+  category: zod.enum([
+    "technology",
+    "construction",
+    "event",
+    "film_media",
+    "marketing",
+    "research",
+    "real_estate",
+    "manufacturing",
+    "education",
+    "other",
+  ]),
+  client: zod.string().nullish(),
+  location: zod.string().nullish(),
+  budget: zod.string().nullish(),
   progress: zod
     .number()
     .min(updateProjectResponseProgressMin)

@@ -9,6 +9,10 @@ import type { Project, CreateProjectRequest, UpdateProjectRequest } from "@works
 const schema = z.object({
   name: z.string().min(1, "Project name is required"),
   description: z.string().nullable(),
+  category: z.enum(["technology", "construction", "event", "film_media", "marketing", "research", "real_estate", "manufacturing", "education", "other"]),
+  client: z.string().nullable(),
+  location: z.string().nullable(),
+  budget: z.string().nullable(),
   status: z.enum(["planning", "in_progress", "on_hold", "completed", "cancelled"]),
   priority: z.enum(["low", "medium", "high", "critical"]),
   startDate: z.string().nullable(),
@@ -34,6 +38,10 @@ export function ProjectForm({ project, onSuccess }: ProjectFormProps) {
     defaultValues: {
       name: project?.name || "",
       description: project?.description || "",
+      category: project?.category || "other",
+      client: project?.client || "",
+      location: project?.location || "",
+      budget: project?.budget || "",
       status: project?.status || "planning",
       priority: project?.priority || "medium",
       startDate: project?.startDate ? project.startDate.split('T')[0] : "",
@@ -89,6 +97,53 @@ export function ProjectForm({ project, onSuccess }: ProjectFormProps) {
           rows={3}
           className="w-full px-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-foreground resize-none"
           placeholder="Brief description of the project..."
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm font-semibold text-foreground mb-1.5">Category</label>
+        <select
+          {...register("category")}
+          className="w-full px-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-foreground appearance-none"
+        >
+          <option value="technology">Technology</option>
+          <option value="construction">Construction</option>
+          <option value="event">Event Management</option>
+          <option value="film_media">Film & Media</option>
+          <option value="marketing">Marketing</option>
+          <option value="research">Research & Development</option>
+          <option value="real_estate">Real Estate</option>
+          <option value="manufacturing">Manufacturing</option>
+          <option value="education">Education</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-semibold text-foreground mb-1.5">Client <span className="text-muted-foreground font-normal">(Optional)</span></label>
+          <input
+            {...register("client")}
+            className="w-full px-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-foreground"
+            placeholder="e.g. PT Maju Bersama, John Doe"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-semibold text-foreground mb-1.5">Location <span className="text-muted-foreground font-normal">(Optional)</span></label>
+          <input
+            {...register("location")}
+            className="w-full px-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-foreground"
+            placeholder="e.g. Jakarta, Surabaya, Bali"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-semibold text-foreground mb-1.5">Budget <span className="text-muted-foreground font-normal">(Optional)</span></label>
+        <input
+          {...register("budget")}
+          className="w-full px-4 py-2.5 bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-foreground"
+          placeholder="e.g. Rp 500.000.000 / $50,000"
         />
       </div>
 

@@ -5,6 +5,8 @@ import { z } from "zod";
 
 const router: IRouter = Router();
 
+const CATEGORIES = ["technology", "construction", "event", "film_media", "marketing", "research", "real_estate", "manufacturing", "education", "other"] as const;
+
 function calcProgress(total: number, completed: number): number {
   if (total === 0) return 0;
   return Math.round((completed / total) * 100);
@@ -28,6 +30,9 @@ async function enrichProject(project: typeof projectsTable.$inferSelect) {
     startDate: project.startDate ?? null,
     dueDate: project.dueDate ?? null,
     description: project.description ?? null,
+    client: project.client ?? null,
+    location: project.location ?? null,
+    budget: project.budget ?? null,
     createdAt: project.createdAt.toISOString(),
     updatedAt: project.updatedAt.toISOString(),
   };
@@ -49,6 +54,10 @@ const createProjectSchema = z.object({
   description: z.string().optional().nullable(),
   status: z.enum(["planning", "in_progress", "on_hold", "completed", "cancelled"]).default("planning"),
   priority: z.enum(["low", "medium", "high", "critical"]).default("medium"),
+  category: z.enum(CATEGORIES).default("other"),
+  client: z.string().optional().nullable(),
+  location: z.string().optional().nullable(),
+  budget: z.string().optional().nullable(),
   startDate: z.string().optional().nullable(),
   dueDate: z.string().optional().nullable(),
 });
@@ -68,6 +77,10 @@ router.post("/projects", async (req, res) => {
         description: parsed.data.description ?? null,
         status: parsed.data.status,
         priority: parsed.data.priority,
+        category: parsed.data.category,
+        client: parsed.data.client ?? null,
+        location: parsed.data.location ?? null,
+        budget: parsed.data.budget ?? null,
         startDate: parsed.data.startDate ?? null,
         dueDate: parsed.data.dueDate ?? null,
       })
@@ -116,6 +129,9 @@ router.get("/projects/:id", async (req, res) => {
       startDate: project.startDate ?? null,
       dueDate: project.dueDate ?? null,
       description: project.description ?? null,
+      client: project.client ?? null,
+      location: project.location ?? null,
+      budget: project.budget ?? null,
       createdAt: project.createdAt.toISOString(),
       updatedAt: project.updatedAt.toISOString(),
       tasks: tasks.map((t) => ({
@@ -138,6 +154,10 @@ const updateProjectSchema = z.object({
   description: z.string().optional().nullable(),
   status: z.enum(["planning", "in_progress", "on_hold", "completed", "cancelled"]).optional(),
   priority: z.enum(["low", "medium", "high", "critical"]).optional(),
+  category: z.enum(CATEGORIES).optional(),
+  client: z.string().optional().nullable(),
+  location: z.string().optional().nullable(),
+  budget: z.string().optional().nullable(),
   startDate: z.string().optional().nullable(),
   dueDate: z.string().optional().nullable(),
 });

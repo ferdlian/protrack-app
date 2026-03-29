@@ -29,12 +29,32 @@ export const ProjectPriority = {
   critical: "critical",
 } as const;
 
+export type ProjectCategory =
+  (typeof ProjectCategory)[keyof typeof ProjectCategory];
+
+export const ProjectCategory = {
+  technology: "technology",
+  construction: "construction",
+  event: "event",
+  film_media: "film_media",
+  marketing: "marketing",
+  research: "research",
+  real_estate: "real_estate",
+  manufacturing: "manufacturing",
+  education: "education",
+  other: "other",
+} as const;
+
 export interface Project {
   id: number;
   name: string;
   description?: string | null;
   status: ProjectStatus;
   priority: ProjectPriority;
+  category: ProjectCategory;
+  client?: string | null;
+  location?: string | null;
+  budget?: string | null;
   /**
    * @minimum 0
    * @maximum 100
@@ -104,11 +124,31 @@ export const CreateProjectRequestPriority = {
   critical: "critical",
 } as const;
 
+export type CreateProjectRequestCategory =
+  (typeof CreateProjectRequestCategory)[keyof typeof CreateProjectRequestCategory];
+
+export const CreateProjectRequestCategory = {
+  technology: "technology",
+  construction: "construction",
+  event: "event",
+  film_media: "film_media",
+  marketing: "marketing",
+  research: "research",
+  real_estate: "real_estate",
+  manufacturing: "manufacturing",
+  education: "education",
+  other: "other",
+} as const;
+
 export interface CreateProjectRequest {
   name: string;
   description?: string | null;
   status: CreateProjectRequestStatus;
   priority: CreateProjectRequestPriority;
+  category: CreateProjectRequestCategory;
+  client?: string | null;
+  location?: string | null;
+  budget?: string | null;
   startDate?: string | null;
   dueDate?: string | null;
 }
@@ -134,11 +174,31 @@ export const UpdateProjectRequestPriority = {
   critical: "critical",
 } as const;
 
+export type UpdateProjectRequestCategory =
+  (typeof UpdateProjectRequestCategory)[keyof typeof UpdateProjectRequestCategory];
+
+export const UpdateProjectRequestCategory = {
+  technology: "technology",
+  construction: "construction",
+  event: "event",
+  film_media: "film_media",
+  marketing: "marketing",
+  research: "research",
+  real_estate: "real_estate",
+  manufacturing: "manufacturing",
+  education: "education",
+  other: "other",
+} as const;
+
 export interface UpdateProjectRequest {
   name?: string;
   description?: string | null;
   status?: UpdateProjectRequestStatus;
   priority?: UpdateProjectRequestPriority;
+  category?: UpdateProjectRequestCategory;
+  client?: string | null;
+  location?: string | null;
+  budget?: string | null;
   startDate?: string | null;
   dueDate?: string | null;
 }

@@ -5,19 +5,21 @@ import { Plus, Search, Calendar, CheckSquare } from "lucide-react";
 import { Badge } from "@/components/shared/badge";
 import { Modal } from "@/components/shared/modal";
 import { ProjectForm } from "@/components/projects/project-form";
-import { formatDate, formatStatusName, getPriorityColor, getStatusColor } from "@/lib/utils";
+import { formatDate, formatStatusName, getPriorityColor, getStatusColor, getCategoryLabel } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export default function Projects() {
   const { data: projects = [], isLoading } = useListProjects();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const filteredProjects = projects.filter(p => {
     const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase());
     const matchesStatus = statusFilter === "all" || p.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchesCategory = categoryFilter === "all" || p.category === categoryFilter;
+    return matchesSearch && matchesStatus && matchesCategory;
   });
 
   return (
@@ -59,6 +61,23 @@ export default function Projects() {
           <option value="completed">Completed</option>
           <option value="cancelled">Cancelled</option>
         </select>
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="px-4 py-2.5 bg-card border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-foreground min-w-[160px] appearance-none"
+        >
+          <option value="all">All Categories</option>
+          <option value="technology">Technology</option>
+          <option value="construction">Construction</option>
+          <option value="event">Event Management</option>
+          <option value="film_media">Film & Media</option>
+          <option value="marketing">Marketing</option>
+          <option value="research">Research & Development</option>
+          <option value="real_estate">Real Estate</option>
+          <option value="manufacturing">Manufacturing</option>
+          <option value="education">Education</option>
+          <option value="other">Other</option>
+        </select>
       </div>
 
       {isLoading ? (
@@ -87,7 +106,10 @@ export default function Projects() {
                   <div className={`w-2.5 h-2.5 rounded-full ${getPriorityColor(project.priority)}`} title={`Priority: ${project.priority}`} />
                 </div>
                 
-                <h3 className="text-xl font-bold font-display mb-2 group-hover:text-primary transition-colors line-clamp-1">{project.name}</h3>
+                <h3 className="text-xl font-bold font-display mb-1 group-hover:text-primary transition-colors line-clamp-1">{project.name}</h3>
+                <div className="flex items-center gap-1.5 mb-3 text-xs font-medium text-muted-foreground/80">
+                  <span className="text-[10px]">📁</span> {getCategoryLabel(project.category)}
+                </div>
                 <p className="text-muted-foreground text-sm line-clamp-2 mb-6 flex-1">
                   {project.description || "No description provided."}
                 </p>

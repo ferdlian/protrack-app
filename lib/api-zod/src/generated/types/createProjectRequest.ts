@@ -5,6 +5,7 @@
  * Project Monitoring System API
  * OpenAPI spec version: 0.1.0
  */
+import type { CreateProjectRequestCategory } from "./createProjectRequestCategory";
 import type { CreateProjectRequestPriority } from "./createProjectRequestPriority";
 import type { CreateProjectRequestStatus } from "./createProjectRequestStatus";
 
@@ -13,6 +14,10 @@ export interface CreateProjectRequest {
   description?: string | null;
   status: CreateProjectRequestStatus;
   priority: CreateProjectRequestPriority;
+  category: CreateProjectRequestCategory;
+  client?: string | null;
+  location?: string | null;
+  budget?: string | null;
   startDate?: string | null;
   dueDate?: string | null;
 }

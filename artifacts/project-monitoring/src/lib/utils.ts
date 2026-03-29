@@ -51,3 +51,35 @@ export function getPriorityColor(priority: string) {
 export function formatStatusName(status: string) {
   return status.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
+
+export function getCategoryLabel(category: string) {
+  const labels: Record<string, string> = {
+    technology: "Technology",
+    construction: "Construction",
+    event: "Event Management",
+    film_media: "Film & Media",
+    marketing: "Marketing",
+    research: "Research & Development",
+    real_estate: "Real Estate",
+    manufacturing: "Manufacturing",
+    education: "Education",
+    other: "Other",
+  };
+  return labels[category] || category;
+}
+
+export function getCategoryIcon(category: string) {
+  const icons: Record<string, string> = {
+    technology: "Monitor",
+    construction: "HardHat",
+    event: "PartyPopper",
+    film_media: "Film",
+    marketing: "Megaphone",
+    research: "FlaskConical",
+    real_estate: "Building2",
+    manufacturing: "Factory",
+    education: "GraduationCap",
+    other: "Briefcase",
+  };
+  return icons[category] || "Briefcase";
+}
