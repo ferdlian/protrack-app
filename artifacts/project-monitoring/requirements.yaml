@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For beautiful modal, page, and state transitions"
+  "recharts": "For rendering project progress and statistics charts"
+  "date-fns": "For formatting and parsing dates cleanly"
+  "react-hook-form": "For robust form state management and validation"
+  "@hookform/resolvers": "For Zod schema validation with react-hook-form"
+  "zod": "For strict schema validation of forms"
+  "lucide-react": "For beautiful consistent icons"
+  "clsx": "For conditional tailwind classes"
+  "tailwind-merge": "For merging tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/project-monitoring/public/images/auth-bg.png"
+    description: "Abstract minimal gradient background with deep indigo and soft slate colors, professional corporate look"
+    aspect_ratio: "16:9"
+
+notes:
+  - React Query hooks are imported from @workspace/api-client-react
+  - Forms are built with standard HTML elements styled with Tailwind for maximum reliability
+  - Zod is used to coerce and validate form inputs before mutation
